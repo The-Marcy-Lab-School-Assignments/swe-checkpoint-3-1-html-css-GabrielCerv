@@ -1,4 +1,14 @@
 /* -------------------------------- */
+/* -------- CSS Variables --------- */
+/* -------------------------------- */
+
+:root {
+  --color-bg: #000000;
+  --color-text: #ffffff;
+  --color-border: #f5f5f5;
+}
+
+/* -------------------------------- */
 /* ---------- CSS Reset ----------- */
 /* -------------------------------- */
 
@@ -12,8 +22,148 @@ ul {
   list-style: none;
 }
 
-img {
-  width: 100%;
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
 }
 
-/* Add your styles below */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  gap: 15px;
+  padding: 10px;
+}
+
+.logo {
+  width: 100px;
+  height: auto;
+  display: block;
+}
+
+nav>ul {
+  display: flex;
+  justify-content: space-around;
+  gap: 15px;
+}
+
+a {
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.navigation {
+  display: inline-flex;
+  gap: 15px;
+  margin-right: 10px;
+}
+
+main {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  padding: 40px;
+}
+
+/* -------------------------------- */
+/* ----------- Hero -------------- */
+/* -------------------------------- */
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.ava {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 300px;
+}
+
+.ava>img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.profile-stats {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.profile-stats li {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.profile-details>p {
+  max-width: 500px;
+  font-family: Arial, sans-serif;
+  line-height: 150%;
+}
+
+@media (min-width: 768px) {
+  .profile-info {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 40px;
+  }
+}
+
+/* -------------------------------- */
+/* ----------- Posts -------------- */
+/* -------------------------------- */
+
+.posts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.posts-grid>li {
+  background-color: var(--color-bg);
+}
+
+.posts-grid img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+}
+
+.posts-grid figcaption {
+  padding: 8px 0;
+  color: var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .posts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 3 columns */
+@media (min-width: 992px) {
+  .posts-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
